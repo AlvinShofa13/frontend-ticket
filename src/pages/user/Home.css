@@ -2,7 +2,7 @@
 .hero-section {
   width: 100vw;               /* Full lebar viewport */
   height: 85vh;              /* Full tinggi layar */
-  background: url("./hero.jpg") center center / cover no-repeat;
+  background: url("/hero.jpg") center center / cover no-repeat;
   position: relative;
   margin: 0;
   padding: 0;
