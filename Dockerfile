@@ -1,7 +1,7 @@
 # ==========================================
 # STAGE 1: Build Aplikasi React (Node.js)
 # ==========================================
-FROM node:18-alpine as build
+FROM node:20 as build
 
 WORKDIR /app
 
