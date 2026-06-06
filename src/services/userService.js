@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // Pastikan port backend benar (5000)
-const API_URL = import.meta.env.VITE_USER_API || "http://localhost:5000/api/users";
+const API_URL = import.meta.env.VITE_USER_API || "https://api-gateway-production-c896.up.railway.app/api/users";
 
 export const login = async (username, password) => {
   const response = await axios.post(`${API_URL}/login`, { username, password });

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_EVENT_API || "http://localhost:5000/api/events";
+const API_URL = import.meta.env.VITE_EVENT_API || "https://api-gateway-production-c896.up.railway.app/api/events";
 
 // ✅ 1. FUNGSI BARU UNTUK UPLOAD GAMBAR
 // Ini akan mengirim file ke route /upload yang baru kita buat

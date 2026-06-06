@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_PAYMENT_API || "http://localhost:5000/api/payments";
+const API_URL = import.meta.env.VITE_PAYMENT_API || "https://api-gateway-production-c896.up.railway.app/api/payments";
 
 /**
  * ✅ FUNGSI BARU UNTUK ADMIN

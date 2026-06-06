@@ -1,5 +1,5 @@
 // ✅ Konfigurasi Base URL (Pastikan port 5000)
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'https://api-gateway-production-c896.up.railway.app';
 
 export const getImageUrl = (imagePath) => {
   // Gambar fallback default jika path kosong/null/undefined

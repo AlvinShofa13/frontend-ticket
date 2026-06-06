@@ -19,7 +19,7 @@ const Profile = () => {
   });
 
   const userId = localStorage.getItem("userId");
-  const API_URL = "http://localhost:5000"; 
+  const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || "https://api-gateway-production-c896.up.railway.app"; 
 
   useEffect(() => {
     if (userId) fetchData();
