@@ -1,7 +1,7 @@
 // frontend/src/pages/auth/SignIn.jsx
 import React, { useState } from "react";
 import "./SignIn.css";
-import { FaFacebookF, FaApple, FaGoogle, FaEnvelope, FaLock } from "react-icons/fa";
+import { FaFacebookF, FaApple, FaGoogle, FaUser, FaLock } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { login } from "../../services/userService";
 
@@ -90,7 +90,7 @@ const SignIn = () => {
               <label className="form-label small text-secondary">Username</label>
               <div className="input-group">
                 <span className="input-group-text bg-transparent border-0 text-secondary">
-                  <FaEnvelope />
+                  <FaUser />
                 </span>
                 <input
                   type="text"

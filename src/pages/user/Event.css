@@ -1,5 +1,5 @@
 .event-page {
-  width: 100vw;               /* Full lebar viewport */
+  width: 100%;               /* Full lebar viewport */
   background-color: #fff;
   min-height: 100vh;
 }

@@ -66,11 +66,11 @@ const Home = () => {
       <Container className="my-5">
         {/* UPCOMING EVENTS */}
         <div className="mt-5">
-          <div className="d-flex justify-content-between align-items-center mb-3">
-            <h4 className="fw-bold">Upcoming Events</h4>
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+            <h4 className="fw-bold m-0">Upcoming Events</h4>
             {/* Form search ini belum fungsional, tapi kita biarkan UI-nya */}
-            <Form className="d-flex" style={{ maxWidth: "250px" }}>
-              <Form.Control type="search" placeholder="Search events..." />
+            <Form className="d-flex w-100" style={{ maxWidth: "100%", flex: "1", justifyContent: "flex-end" }}>
+              <Form.Control type="search" placeholder="Search events..." style={{ maxWidth: "250px" }} />
             </Form>
           </div>
 
@@ -97,7 +97,7 @@ const Home = () => {
         </div>
 
         {/* TOP EVENTS */}
-        <div className="top-events mt-5 p-5 rounded-4">
+        <div className="top-events mt-5 p-4 p-md-5 rounded-4 mb-4">
           <h4 className="fw-bold text-white mb-4 text-left">Top Events</h4>
           <Row className="g-4 justify-content-center">
             {topEvents.map((event, index) => (

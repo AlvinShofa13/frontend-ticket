@@ -79,69 +79,75 @@ const NavBar = () => {
         
         <Navbar.Toggle aria-controls="navbar-nav" />
         
-        <Navbar.Collapse id="navbar-nav" className="justify-content-center">
-          <Nav className="gap-4">
+        <Navbar.Collapse id="navbar-nav" className="justify-content-between">
+          <Nav className="gap-4 d-none d-lg-flex mx-auto">
             <Nav.Link as={Link} to="/" className="fw-medium">Home</Nav.Link>
             <Nav.Link as={Link} to="/Event" className="fw-medium">Event</Nav.Link>
             {isLoggedIn && userRole !== 'admin' && (
               <Nav.Link as={Link} to="/MyTickets" className="fw-medium">My Tickets</Nav.Link>
             )}
           </Nav>
-        </Navbar.Collapse>
 
-        <div className="d-flex gap-2 align-items-center">
-          {!isLoggedIn ? (
-            <>
-              <Button as={Link} to="/SignIn" variant="outline-dark" size="sm" className="px-3 rounded-pill">
-                Sign in
-              </Button>
-              <Button as={Link} to="/SignUp" style={{ backgroundColor: '#C10C99', border: 'none' }} size="sm" className="px-3 rounded-pill text-white">
-                Sign Up
-              </Button>
-            </>
-          ) : (
-            <>
-              <span className="fw-semibold text-dark me-2 d-none d-lg-block">
-                Hello, {username}
-              </span>
+          <div className="d-flex flex-column flex-lg-row gap-3 align-items-lg-center mt-3 mt-lg-0">
+            {!isLoggedIn ? (
+              <>
+                <Button as={Link} to="/SignIn" variant="outline-dark" size="sm" className="px-3 rounded-pill w-100 w-lg-auto">
+                  Sign in
+                </Button>
+                <Button as={Link} to="/SignUp" style={{ backgroundColor: '#C10C99', border: 'none' }} size="sm" className="px-3 rounded-pill text-white w-100 w-lg-auto">
+                  Sign Up
+                </Button>
+              </>
+            ) : (
+              <>
+                <span className="fw-semibold text-dark me-2 d-none d-lg-block">
+                  Hello, {username}
+                </span>
 
-              <Dropdown align="end">
-                <Dropdown.Toggle
-                  variant="light"
-                  id="dropdown-profile"
-                  className="d-flex align-items-center justify-content-center p-0"
-                  style={{
-                    width: "40px",
-                    height: "40px",
-                    borderRadius: "50%",
-                    border: "2px solid #C10C99",
-                    overflow: "hidden"
-                  }}
-                >
-                  {renderProfileImage()}
-                </Dropdown.Toggle>
+                {/* Dropdown Profile untuk Layar Besar (Tablet/Desktop) */}
+                <div className="d-none d-lg-block">
+                  <Dropdown align="end">
+                    <Dropdown.Toggle
+                      variant="light"
+                      id="dropdown-profile"
+                      className="d-flex align-items-center justify-content-center p-0"
+                      style={{
+                        width: "40px",
+                        height: "40px",
+                        borderRadius: "50%",
+                        border: "2px solid #C10C99",
+                        overflow: "hidden"
+                      }}
+                    >
+                      {renderProfileImage()}
+                    </Dropdown.Toggle>
 
-                <Dropdown.Menu className="shadow-sm border-0 mt-2">
-                  <Dropdown.Header className="d-lg-none">
-                    Signed in as: <br/>
-                    <strong>{username}</strong>
-                  </Dropdown.Header>
-                  <Dropdown.Divider className="d-lg-none" />
+                    <Dropdown.Menu className="shadow-sm border-0 mt-2">
+                      <Dropdown.Item as={Link} to="/profile" className="d-flex align-items-center gap-2 py-2">
+                        <User size={16} /> My Profile
+                      </Dropdown.Item>
+                      <Dropdown.Divider />
+                      <Dropdown.Item onClick={handleLogout} className="text-danger d-flex align-items-center gap-2 py-2">
+                        <LogOut size={16} /> Logout
+                      </Dropdown.Item>
+                    </Dropdown.Menu>
+                  </Dropdown>
+                </div>
 
-                  <Dropdown.Item as={Link} to="/profile" className="d-flex align-items-center gap-2 py-2">
+                {/* Tampilan Profile dan Logout untuk Menu Hamburger di HP */}
+                <div className="d-flex flex-column d-lg-none gap-2">
+                  <div className="text-muted small mb-2 px-2">Signed in as: <strong>{username}</strong></div>
+                  <Nav.Link as={Link} to="/profile" className="d-flex align-items-center gap-2 py-2 text-dark px-2">
                     <User size={16} /> My Profile
-                  </Dropdown.Item>
-
-                  <Dropdown.Divider />
-                  
-                  <Dropdown.Item onClick={handleLogout} className="text-danger d-flex align-items-center gap-2 py-2">
+                  </Nav.Link>
+                  <Nav.Link onClick={handleLogout} className="text-danger d-flex align-items-center gap-2 py-2 px-2">
                     <LogOut size={16} /> Logout
-                  </Dropdown.Item>
-                </Dropdown.Menu>
-              </Dropdown>
-            </>
-          )}
-        </div>
+                  </Nav.Link>
+                </div>
+              </>
+            )}
+          </div>
+        </Navbar.Collapse>
       </Container>
     </Navbar>
   );

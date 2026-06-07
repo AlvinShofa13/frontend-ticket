@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import NavBar from "./components/Navbar.jsx";
+import BottomNav from "./components/BottomNav.jsx";
 import Footer from "./components/Footer";
 import SignIn from "./pages/auth/SignIn";
 import SignUp from "./pages/auth/SignUp";
@@ -53,6 +54,7 @@ function AppContent() {
         </Route>
         
       </Routes>
+      {!hideLayout && <BottomNav />}
       {!hideLayout && <Footer />}
     </>
   );
