@@ -1,7 +1,7 @@
 /* === Layout utama === */
 .login-page {
   background-color: #ffffff;
-  width: 100vw; 
+  width: 100%; 
 }
 
 .login-left {
@@ -78,3 +78,33 @@
 .facebook { color: #1877f2; }
 .apple { color: #fff; }
 .google { color: #db4437; }
+
+/* === Mobile Responsiveness === */
+@media (max-width: 768px) {
+  .login-page {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 100vh;
+  }
+  .login-left {
+    flex-grow: 0 !important;
+    flex-basis: auto !important;
+    min-height: 25vh;
+    border-bottom-right-radius: 50px;
+    border-bottom-left-radius: 50px;
+    border-top-right-radius: 0;
+  }
+  .login-right {
+    min-height: 75vh;
+    align-items: flex-start !important;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+  .login-box {
+    width: 100%;
+    padding: 0 30px;
+  }
+  .login-logo {
+    font-size: 40px;
+  }
+}
